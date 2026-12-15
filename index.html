@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>历史扭蛋局｜人物图鉴</title><link rel="stylesheet" href="./assets/5053eb066a82ee6046b5/app.css"></head><body><main id="phone">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>历史扭蛋局｜人物图鉴</title><link rel="stylesheet" href="./assets/7ea2a03d9c76ac985196/app.css"></head><body><main id="phone">
 <header class="top"><h1 class="sr">历史扭蛋局</h1><div class="wallet" aria-label="收藏数据">
-<div class="stat"><small>扭蛋币</small><b id="total"></b></div><div class="stat"><small>抽卡</small><b id="draws"></b></div><div class="stat"><small>成就点</small><b id="points"></b></div><button id="daily"></button><button id="themeButton" type="button" aria-haspopup="dialog" aria-controls="themePicker" aria-expanded="false" aria-label="主题" disabled>
+<div class="stat"><small>总币数</small><b id="total"></b></div><div class="stat"><small>抽卡</small><b id="draws"></b></div><div class="stat"><small>成就点</small><b id="points"></b></div><button id="daily"></button><button id="themeButton" type="button" aria-haspopup="dialog" aria-controls="themePicker" aria-expanded="false" aria-label="主题" disabled>
 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5 2 6.8l2.3 5.4L7 11v9h10v-9l2.7 1.2L22 6.8l-6.5-3.3a3.5 3.5 0 0 1-7 0Z"/><path d="m10 13 2-2 2 2-2 2Z"/></svg>
 <span>主题</span><b id="themeNew" hidden aria-hidden="true">新</b></button></div></header><p id="saveStatus" role="status">正在读取本机收藏…</p><noscript>请在开启 JavaScript 的浏览器中打开。</noscript>
 <div id="screen" role="region" aria-label="扭蛋机" tabindex="0">
@@ -309,11 +309,11 @@
 <span class="m-track" aria-hidden="true"><span id="mPull"><i></i></span></span></button></div>
 <div class="m-base"><div id="reveal"></div></div>
 <p class="m-motto">投一枚币，见一位古人，听一段故事。</p>
-</section><div class="m-balance"><span id="gcoin"></span><span id="lcoin"></span><span id="wcoin"></span><span id="rcoin"></span></div>
-<p id="status" class="status" role="status"></p><p class="hint" id="milestone"></p><details class="gift-info"><summary>免费领币规则</summary><p>各机共用保底：最多 10 抽出 SR、25 抽出 SSR，抽中哪级就重计哪级。撞期会提前出卡。本机该级已集齐时由其他机台客串，全局集齐后该级保底结束。赠卡不计入抽数。</p><p>首次入局已签到，送 20 枚通用币。之后每天签到也能领 20 枚。</p><p>新老玩家另得一次入局礼：文学币、武将币、帝王币各 3 枚。专机优先扣对应专币，用完再扣通用币。通用机只扣通用币，全机台不重抽。</p><p>签到后等 1 分钟、再等 5 分钟、再等 25 分钟，此后每满 1 小时，各送 10 枚。离开也计时，点上方按钮可一次领完。</p><p>北京时间零点重新签到，未领的计时奖励过期。已入账的币和收藏始终保留在存档里。</p></details></section></div>
+</section><div class="m-balance"><span id="activeCoinBalance" role="status">读取余额…</span></div>
+<p id="status" class="status" role="status"></p><p class="hint" id="milestone"></p><details class="gift-info"><summary>免费领币规则</summary><p>各机共用保底：最多 10 抽出 SR、25 抽出 SSR，抽中哪级就重计哪级。撞期会提前出卡。本机该级已集齐时由其他机台客串，全局集齐后该级保底结束。赠卡不计入抽数。</p><p>首次入局已签到，送 20 枚通用币。之后每天签到也能领 20 枚。</p><p>新老玩家另得一次入局礼：文人币、武将币、帝王币各 3 枚。专机优先扣对应专币，用完再扣通用币。通用机只扣通用币，全机台不重抽。</p><p>签到后等 1 分钟、再等 5 分钟、再等 25 分钟，此后每满 1 小时，各送 10 枚。离开也计时，点上方按钮可一次领完。</p><p>北京时间零点重新签到，未领的计时奖励过期。已入账的币和收藏始终保留在存档里。</p></details></section></div>
 <section class="book" id="book" hidden><div class="panel-head"><h2>人物图鉴</h2><p id="bookcount" class="hint"></p></div><p class="hint">每次相遇都值得收藏。轻触卡片，翻阅生平与典故。</p>
 <div class="book-filters" role="group" aria-label="图鉴筛选">
-<select id="poolFilter" aria-label="按卡池筛选"><option value="all">全部人物</option><option value="lit">文学</option><option value="war">武将</option><option value="royal">帝王</option></select>
+<select id="poolFilter" aria-label="按卡池筛选"><option value="all">全部人物</option><option value="lit">文人</option><option value="war">武将</option><option value="royal">帝王</option></select>
 <select id="tierFilter" aria-label="按评级筛选"><option value="all">全部等级</option><option value="N">N 普通</option><option value="R">R 稀有</option><option value="SR">SR 珍贵</option><option value="SSR">SSR 传说</option></select>
 </div>
 <div class="gallery" id="cards"></div>
@@ -335,7 +335,7 @@
 <div class="book-pager" role="group" aria-label="成就分页">
 <button id="prevAward">上一页</button><span id="awardPage" role="status"></span><button id="nextAward">下一页</button>
 </div></section>
-<footer>网页版 0.6.0 · 人物图鉴 · 代币免费，无充值、无交易 · 人物插画为艺术示意<br>进度仅存在本浏览器，不与小红书同步。清除网站数据将删除存档。</footer>
+<footer>网页版 0.6.1 · 人物图鉴 · 代币免费，无充值、无交易 · 人物插画为艺术示意<br>进度仅存在本浏览器，不与小红书同步。清除网站数据将删除存档。</footer>
 </div>
 <dialog id="detail" aria-labelledby="dialogtitle"><div class="cardtop"><strong id="dialogtitle" tabindex="-1" autofocus>人物大卡</strong><button id="close" type="button" aria-label="关闭人物卡"><span class="close-label">关闭</span></button></div><div id="side" tabindex="0" role="region" aria-label="人物卡，可上下滑动，按回车或空格翻转" aria-keyshortcuts="Enter Space" aria-describedby="flipHint"></div><div class="card-controls"><div class="card-hints"><small id="flipHint">轻点卡面翻转，查看人物详情</small><small id="nextCost"></small></div><button id="cardAction" type="button" aria-describedby="nextCost">继续抽卡</button></div><div class="frame-lace" id="frameLace" aria-hidden="true"></div><div id="inkAward" hidden aria-hidden="true">
  <div class="ink-scroll">
@@ -384,4 +384,4 @@
 <div id="themeFilters" role="group" aria-label="外观分类"><button id="themesOwned" type="button" aria-pressed="true">可使用</button><button id="themesEarned" type="button" aria-pressed="false">成就外观</button></div>
 <div id="themeChoices" role="group" aria-label="可选外观"></div>
 </dialog>
-<nav class="nav mobile-nav" aria-label="主导航"><button aria-controls="hall" data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v12H6zM5 20h14v1H5zM9 16h6m-6-7h.01m5-2h.01m1 5h.01"/></svg><span>扭蛋机</span></button><button aria-controls="book" data-tab="book" id="bookNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zm3 0v14m3-10h6m-6 4h6"/></svg><span id="bookLabel">图鉴</span></button><button aria-controls="achieve" data-tab="achieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.8 6.4.9-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.4-.9z"/></svg><span>成就</span></button></nav></main><script src="./assets/5053eb066a82ee6046b5/people.js"></script><script src="./assets/5053eb066a82ee6046b5/app.js"></script></body></html>
+<nav class="nav mobile-nav" aria-label="主导航"><button aria-controls="hall" data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v12H6zM5 20h14v1H5zM9 16h6m-6-7h.01m5-2h.01m1 5h.01"/></svg><span>扭蛋机</span></button><button aria-controls="book" data-tab="book" id="bookNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zm3 0v14m3-10h6m-6 4h6"/></svg><span id="bookLabel">图鉴</span></button><button aria-controls="achieve" data-tab="achieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.8 6.4.9-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.4-.9z"/></svg><span>成就</span></button></nav></main><script src="./assets/7ea2a03d9c76ac985196/people.js"></script><script src="./assets/7ea2a03d9c76ac985196/app.js"></script></body></html>

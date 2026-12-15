@@ -1,8 +1,11 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>历史扭蛋局｜人物图鉴</title><link rel="stylesheet" href="./assets/f546d419a3a85590d8b3/app.css"></head><body><main id="phone">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>历史扭蛋局｜人物图鉴</title><link rel="stylesheet" href="./assets/02eee0079acd33617d0d/app.css"></head><body><main id="phone">
 <header class="top"><h1 class="sr">历史扭蛋局</h1><div class="wallet" aria-label="收藏数据">
 <div class="stat"><small>总币数</small><b id="total"></b></div><div class="stat"><small>抽卡</small><b id="draws"></b></div><div class="stat"><small>成就点</small><b id="points"></b></div><button id="daily"></button><button id="themeButton" type="button" aria-haspopup="dialog" aria-controls="themePicker" aria-expanded="false" aria-label="主题" disabled>
 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5 2 6.8l2.3 5.4L7 11v9h10v-9l2.7 1.2L22 6.8l-6.5-3.3a3.5 3.5 0 0 1-7 0Z"/><path d="m10 13 2-2 2 2-2 2Z"/></svg>
-<span>主题</span><b id="themeNew" hidden aria-hidden="true">新</b></button></div></header><p id="saveStatus" role="status">正在读取本机收藏…</p><noscript>请在开启 JavaScript 的浏览器中打开。</noscript>
+<span>主题</span><b id="themeNew" hidden aria-hidden="true">新</b></button>
+<button id="soundButton" type="button" aria-label="声音" aria-pressed="false">
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9h3L11 5v14l-4.5-4h-3z"/><path class="sound-on" d="M15 9.5q2 2.5 0 5m3-7q3.5 4.5 0 9"/><path class="sound-off" d="m15.5 10 4 4m0-4-4 4"/></svg>
+<span id="soundCaption" aria-hidden="true">静音</span></button></div></header><p id="saveStatus" role="status">正在读取本机收藏…</p><noscript>请在开启 JavaScript 的浏览器中打开。</noscript>
 <div id="screen" role="region" aria-label="扭蛋机" tabindex="0">
 <div id="hall" class="phone-hall"><section class="play"><svg class="arc-tech" aria-hidden="true" focusable="false" viewBox="0 0 400 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="arcMetal" x2="0" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.200" stop-color="#b5c9e5"/><stop offset="0.400" stop-color="#7689a8"/><stop offset="0.600" stop-color="#465879"/><stop offset="0.800" stop-color="#a6c2e0"/><stop offset="1.000" stop-color="#4a637e"/></linearGradient><linearGradient id="arcPane" x2="0" y2="1"><stop offset="0.000" stop-color="#09131d"/><stop offset="0.333" stop-color="#12304a"/><stop offset="0.667" stop-color="#07203a"/><stop offset="1.000" stop-color="#050f19"/></linearGradient><linearGradient id="arcPower" x2="0" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="0.333" stop-color="#98efff"/><stop offset="0.667" stop-color="#21beff"/><stop offset="1.000" stop-color="#0178ee"/></linearGradient>
 <g id="arcCap" stroke-linejoin="round"><path fill="#1e3045" stroke="#90bad9" d="M2 49 31 22 70 13 99 27 80 98 18 105 6 88Z"/>
@@ -349,7 +352,7 @@
    <div><dt>成就与主题</dt><dd>成就可发代币或解锁主题；累计积分奖励在「成就」页领取，不扣积分。积分赠卡不计入保底抽数。</dd></div>
    <div><dt>存档在哪里</dt><dd>图鉴、代币和主题保存在当前浏览器。换浏览器或设备不会同步，清除网站数据会移除存档。</dd></div>
   </dl>
-  <small class="guide-version">网页版 0.6.2</small>
+  <small class="guide-version">网页版 0.6.3</small>
  </section>
  <section id="disclaimerPanel" class="guide-panel" aria-label="免责声明" hidden>
   <p>这是一个历史人物收藏游戏。像素肖像和卡面是艺术演绎；稀有度只用于抽取和收藏，不代表对人物功过的评价。</p>
@@ -405,4 +408,4 @@
 <div id="themeFilters" role="group" aria-label="外观分类"><button id="themesOwned" type="button" aria-pressed="true">可使用</button><button id="themesEarned" type="button" aria-pressed="false">成就外观</button></div>
 <div id="themeChoices" role="group" aria-label="可选外观"></div>
 </dialog>
-<nav class="nav mobile-nav" aria-label="主导航"><button aria-controls="hall" data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v12H6zM5 20h14v1H5zM9 16h6m-6-7h.01m5-2h.01m1 5h.01"/></svg><span>扭蛋机</span></button><button aria-controls="book" data-tab="book" id="bookNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zm3 0v14m3-10h6m-6 4h6"/></svg><span id="bookLabel">图鉴</span></button><button aria-controls="achieve" data-tab="achieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.8 6.4.9-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.4-.9z"/></svg><span>成就</span></button></nav></main><script src="./assets/f546d419a3a85590d8b3/people.js"></script><script src="./assets/f546d419a3a85590d8b3/app.js"></script></body></html>
+<nav class="nav mobile-nav" aria-label="主导航"><button aria-controls="hall" data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v12H6zM5 20h14v1H5zM9 16h6m-6-7h.01m5-2h.01m1 5h.01"/></svg><span>扭蛋机</span></button><button aria-controls="book" data-tab="book" id="bookNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zm3 0v14m3-10h6m-6 4h6"/></svg><span id="bookLabel">图鉴</span></button><button aria-controls="achieve" data-tab="achieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.8 6.4.9-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.4-.9z"/></svg><span>成就</span></button></nav></main><script src="./assets/02eee0079acd33617d0d/people.js"></script><script src="./assets/02eee0079acd33617d0d/app.js"></script></body></html>

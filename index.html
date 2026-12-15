@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>历史扭蛋局｜人物图鉴</title><link rel="stylesheet" href="./assets/52ec1e4d0a4a9ae0b461/app.css"></head><body><main id="phone">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>历史扭蛋局｜人物图鉴</title><link rel="stylesheet" href="./assets/4acca36b9cda01e2de80/app.css"></head><body><main id="phone">
 <header class="top"><h1 class="sr">历史扭蛋局</h1><div class="wallet" aria-label="收藏数据">
 <div class="stat"><small>扭蛋币</small><b id="total"></b></div><div class="stat"><small>抽卡</small><b id="draws"></b></div><div class="stat"><small>成就点</small><b id="points"></b></div><button id="daily"></button></div></header><p id="saveStatus" role="status">正在读取本机收藏…</p><noscript>请在开启 JavaScript 的浏览器中打开。</noscript>
 <div id="screen" role="region" aria-label="扭蛋机" tabindex="0">
@@ -45,11 +45,11 @@
 <p class="m-motto">投一枚币，见一位古人，听一段故事。</p>
 </section><div class="m-balance"><span id="gcoin"></span><span id="lcoin"></span><span>全机台不重抽</span></div>
 <p id="status" class="status" role="status"></p><p class="hint" id="milestone"></p><details class="gift-info"><summary>免费领币规则</summary><p>首次入局已签到，送 20 枚通用币。之后每天签到也能领 20 枚。</p><p>签到后等 1 分钟、再等 5 分钟、再等 25 分钟，此后每满 1 小时，各送 10 枚。离开也计时，点上方按钮可一次领完。</p><p>北京时间零点重新签到，未领的计时奖励过期。已入账的币和收藏始终保留在存档里。</p></details></section></div>
-<section class="book" id="book" hidden><div class="panel-head"><h2>人物图鉴</h2><p id="bookcount" class="hint"></p></div><p class="hint">已收藏的人物排在前面。轻触卡片，翻阅生平与典故。</p>
+<section class="book" id="book" hidden><div class="panel-head"><h2>人物图鉴</h2><p id="bookcount" class="hint"></p></div><p class="hint">每次相遇都值得收藏。轻触卡片，翻阅生平与典故。</p>
 <div class="book-filters" role="group" aria-label="图鉴筛选">
 <select id="poolFilter" aria-label="按卡池筛选"><option value="all">全部人物</option><option value="lit">文学</option><option value="war">武将</option><option value="royal">帝王</option></select>
 <select id="tierFilter" aria-label="按评级筛选"><option value="all">全部等级</option><option value="N">N 普通</option><option value="R">R 稀有</option><option value="SR">SR 珍贵</option><option value="SSR">SSR 传说</option></select>
-<button id="ownedOnly" aria-pressed="false">只看已收</button></div>
+</div>
 <div class="gallery" id="cards"></div>
 <div class="book-pager" role="group" aria-label="图鉴分页"><button id="prevPage">上一页</button><span id="bookPage" role="status"></span><button id="nextPage">下一页</button></div>
 <p class="hint">评级参考人物的历史影响，用于收藏和抽取，不代表对其功过的评价。</p></section>
@@ -59,11 +59,40 @@
 <button id="awardDone" aria-pressed="false">已解锁</button>
 <button id="awardPending" aria-pressed="false">进行中</button>
 </div>
+<input id="awardSearch" type="search" maxlength="30" placeholder="搜索成就或人物" aria-label="搜索成就或人物" autocomplete="off">
 <div class="achievement-grid" id="badges"></div>
 <div class="book-pager" role="group" aria-label="成就分页">
 <button id="prevAward">上一页</button><span id="awardPage" role="status"></span><button id="nextAward">下一页</button>
 </div></section>
-<footer>网页版 0.4.0-rc1 · <span id="catalogSize">人物图鉴</span> · 代币免费，无充值、无交易 · 人物插画为艺术示意<br>进度仅存在本浏览器，不与小红书同步。清除网站数据将删除存档。</footer>
+<footer>网页版 0.4.1 · 人物图鉴 · 代币免费，无充值、无交易 · 人物插画为艺术示意<br>进度仅存在本浏览器，不与小红书同步。清除网站数据将删除存档。</footer>
 </div>
-<dialog id="detail" aria-labelledby="dialogtitle"><div class="cardtop"><strong id="dialogtitle">人物大卡</strong><button id="close">关闭</button></div><div id="side" tabindex="0" role="region" aria-label="人物卡，可上下滑动，按回车或空格翻转" aria-keyshortcuts="Enter Space" aria-describedby="flipHint"></div><div class="card-controls"><div class="card-hints"><small id="flipHint">轻点卡面翻转，查看人物详情</small><small id="nextCost"></small></div><button id="cardAction" type="button" aria-describedby="nextCost">继续抽卡</button></div><div class="frame-lace" id="frameLace" aria-hidden="true"></div></dialog>
-<nav class="nav mobile-nav" aria-label="主导航"><button aria-controls="hall" data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v12H6zM5 20h14v1H5zM9 16h6m-6-7h.01m5-2h.01m1 5h.01"/></svg><span>扭蛋机</span></button><button aria-controls="book" data-tab="book" id="bookNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zm3 0v14m3-10h6m-6 4h6"/></svg><span id="bookLabel">图鉴</span></button><button aria-controls="achieve" data-tab="achieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.8 6.4.9-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.4-.9z"/></svg><span>成就</span></button></nav></main><script src="./assets/52ec1e4d0a4a9ae0b461/people.js"></script><script src="./assets/52ec1e4d0a4a9ae0b461/app.js"></script></body></html>
+<dialog id="detail" aria-labelledby="dialogtitle"><div class="cardtop"><strong id="dialogtitle">人物大卡</strong><button id="close">关闭</button></div><div id="side" tabindex="0" role="region" aria-label="人物卡，可上下滑动，按回车或空格翻转" aria-keyshortcuts="Enter Space" aria-describedby="flipHint"></div><div class="card-controls"><div class="card-hints"><small id="flipHint">轻点卡面翻转，查看人物详情</small><small id="nextCost"></small></div><button id="cardAction" type="button" aria-describedby="nextCost">继续抽卡</button></div><div class="frame-lace" id="frameLace" aria-hidden="true"></div><div id="inkAward" hidden aria-hidden="true">
+ <div class="ink-scroll">
+ <svg aria-hidden="true" focusable="false" viewBox="0 0 360 160" preserveAspectRatio="none">
+ <defs>
+ <linearGradient id="awardWash" x2="0" y2="1"><stop stop-color="#31433f"/><stop offset=".45" stop-color="#152e2d"/><stop offset="1" stop-color="#091c20"/></linearGradient>
+ <linearGradient id="awardMist" x2="0" y2="1"><stop stop-color="#c2d3ba" stop-opacity=".64"/><stop offset="1" stop-color="#b3cdb9" stop-opacity="0"/></linearGradient>
+ </defs>
+ <g fill="#172c2c">
+ <path opacity=".6" d="M3 47L13 44 6 42 94 26 36 29 134 14 250 14 209 19 352 13 341 24 357 21 337 49 353 45 349 103 357 108 289 131 329 129 240 149 95 150 139 141 3 146 20 132 2 137 9 110 1 106 16 75Z"/>
+ <path fill="url(#awardWash)" d="M0 57L37 44 6 47 67 31 21 35 107 23 83 23 164 13 139 18 297 10 263 16 349 16 332 24 357 23 349 34 360 33 346 60 360 57 354 81 359 89 346 99 360 98 331 113 353 110 312 124 339 123 268 139 298 138 135 145 160 140 11 147 65 135 2 139 19 129 0 130 9 116 1 106 16 93 0 96 7 84 0 81 16 69 4 70 32 55Z"/>
+ <path d="M31 33L151 12 102 17ZM318 128L260 144 223 149ZM3 148L113 140 66 146ZM328 15L262 14 298 10Z"/>
+ <circle cx="21" cy="27" r="3"/><circle cx="36" cy="20" r="1.2"/><circle cx="9" cy="30" r="1.6"/><circle cx="333" cy="141" r="2.3"/><circle cx="350" cy="129" r="2"/>
+ </g>
+ <g fill="url(#awardMist)">
+ <path opacity=".44" d="M4 96L11 79 15 78 25 53 29 61 34 59 50 85 58 82 81 106 94 121H3Z"/>
+ <path d="M9 102L26 84 29 87 40 66 44 70 51 94 55 90 87 119 7 125Z"/>
+ <path opacity=".8" d="M250 119L267 105 276 109 287 96 293 100 307 82 312 85 325 53 329 62 335 60 347 90 352 88 343 104 309 124Z"/>
+ <path d="M262 129L301 107 310 109 323 91 328 96 333 85 350 104 328 119Z"/>
+ </g>
+ <g fill="none" stroke="#ebc987" stroke-linecap="round">
+ <path opacity=".7" stroke-width=".7" d="M52 41Q115 25 170 28M190 28Q255 22 315 23M78 131Q160 127 201 130T302 122"/>
+ <path d="M174 28L180 25 186 28 180 31Z" fill="#efc577"/>
+ <path stroke-width="1.5" d="M44 47Q51 45 53 50Q55 44 63 43M67 53Q70 51 74 55Q74 50 79 49"/>
+ <path stroke-width=".7" d="M21 111H67M40 115H91M293 116H327M306 111H346"/>
+ </g></svg>
+ <div class="ink-payload"><div class="ink-line"><b id="inkName"></b><span class="ink-seal">达成</span></div>
+ <div id="inkAlso"></div><div id="inkPrize"></div></div>
+ </div>
+</div><span id="inkLive" class="sr" role="status" aria-atomic="true"></span></dialog>
+<nav class="nav mobile-nav" aria-label="主导航"><button aria-controls="hall" data-tab="hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v12H6zM5 20h14v1H5zM9 16h6m-6-7h.01m5-2h.01m1 5h.01"/></svg><span>扭蛋机</span></button><button aria-controls="book" data-tab="book" id="bookNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2zm3 0v14m3-10h6m-6 4h6"/></svg><span id="bookLabel">图鉴</span></button><button aria-controls="achieve" data-tab="achieve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.8 6.4.9-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.4-.9z"/></svg><span>成就</span></button></nav></main><script src="./assets/4acca36b9cda01e2de80/people.js"></script><script src="./assets/4acca36b9cda01e2de80/app.js"></script></body></html>
